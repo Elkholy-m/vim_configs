@@ -1,0 +1,85 @@
+-- require("lualine").setup {
+--     options = {
+--         theme = "iceberg_dark",
+--         always_divide_middle = true,
+--         globalstatus = true, -- IMPORTANT (NvChad style)
+--         section_separators = {
+--             left = "",
+--             right = "",
+--         },
+--         component_separators = {
+--             left = "",
+--             right = "",
+--         }, disabled_filetypes = {
+--         statusline = { "NvimTree", "alpha" },
+--     },
+--     },
+--
+--     sections = {
+--         lualine_a = {
+--             {
+--                 "mode",
+--                 icon = "",
+--             },
+--         },
+--
+--         lualine_b = {
+--             {
+--                 "branch",
+--                 icon = "",
+--             },
+--             {
+--                 "diff",
+--                 symbols = {
+--                     added = " ",
+--                     modified = " ",
+--                     removed = " ",
+--                 },
+--             }
+--         },
+--
+--         lualine_c = {
+--             {
+--                 "filename",
+--                 file_status = true,
+--                 -- path = 1, -- relative path
+--             },
+--             {
+--                 "diagnostics",
+--                 sources = { "nvim_diagnostic" },
+--                 symbols = {
+--                     error = " ",
+--                     warn  = " ",
+--                     info  = " ",
+--                     hint  = "󰌵 ",
+--                 },
+--             }
+--         },
+--
+--         lualine_x = {
+--             'encoding',
+--             'fileformat',
+--         },
+--
+--         lualine_y = {
+--             {
+--                 "filetype",
+--                 icon_only = false,
+--             },
+--         },
+--
+--         lualine_z = {
+--             { "progress", padding = { left = 1, right = 1 } },
+--             { "location", padding = { left = 1, right = 1 } },
+--         },
+--     },
+--
+--     inactive_sections = {
+--         lualine_a = {},
+--         lualine_b = {},
+--         lualine_c = { "filename" },
+--         lualine_x = { "location" },
+--         lualine_y = {},
+--         lualine_z = {},
+--     },
+-- }
