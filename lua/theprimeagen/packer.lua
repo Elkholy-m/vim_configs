@@ -93,6 +93,13 @@ return require('packer').startup(function(use)
     -- colorscheme
     use { "blazkowolf/gruber-darker.nvim" }
     use { 'AlexvZyl/nordic.nvim' }
+    use {
+        'aktersnurra/no-clown-fiesta.nvim',
+        config = function()
+            -- 1. Run the theme configurations FIRST
+        end
+    }
+
 
     -- Debuger
     -- In your Packer startup block

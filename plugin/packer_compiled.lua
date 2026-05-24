@@ -121,6 +121,12 @@ _G.packer_plugins = {
     path = "/home/mahmoud/.local/share/nvim/site/pack/packer/start/mason.nvim",
     url = "https://github.com/williamboman/mason.nvim"
   },
+  ["no-clown-fiesta.nvim"] = {
+    config = { "\27LJ\2\nî\2\0\0\5\0\23\0\0316\0\0\0'\2\1\0B\0\2\0029\0\2\0005\2\3\0005\3\5\0005\4\4\0=\4\6\0035\4\a\0=\4\b\0034\4\0\0=\4\t\0034\4\0\0=\4\n\0035\4\v\0=\4\f\0035\4\r\0=\4\14\0035\4\15\0=\4\16\3=\3\17\2B\0\2\0016\0\18\0009\0\19\0+\1\2\0=\1\20\0006\0\18\0009\0\21\0'\2\22\0B\0\2\1K\0\1\0 colorscheme no-clown-fiesta\bcmd\18termguicolors\6o\bvim\vstyles\16match_paren\1\0\1\14underline\2\blsp\1\0\1\14underline\2\ttype\1\0\1\tbold\2\14variables\14functions\rkeywords\1\0\1\tbold\2\rcomments\1\0\0\1\0\1\vitalic\2\1\0\2\ntheme\tdark\16transparent\1\nsetup\20no-clown-fiesta\frequire\0" },
+    loaded = true,
+    path = "/home/mahmoud/.local/share/nvim/site/pack/packer/start/no-clown-fiesta.nvim",
+    url = "https://github.com/aktersnurra/no-clown-fiesta.nvim"
+  },
   ["nordic.nvim"] = {
     loaded = true,
     path = "/home/mahmoud/.local/share/nvim/site/pack/packer/start/nordic.nvim",
@@ -150,7 +156,7 @@ _G.packer_plugins = {
     url = "https://github.com/rcarriga/nvim-dap-ui"
   },
   ["nvim-dap-virtual-text"] = {
-    config = { "\27LJ\2\ná\1\0\0\3\0\4\0\a6\0\0\0'\2\1\0B\0\2\0029\0\2\0005\2\3\0B\0\2\1K\0\1\0\1\0\b highlight_changed_variables\2\18virt_text_pos\beol\29highlight_new_as_changed\1\14commented\1\21enabled_commands\2\21show_stop_reason\2\fenabled\2\25only_manually_hidden\1\nsetup\26nvim-dap-virtual-text\frequire\0" },
+    config = { "\27LJ\2\ná\1\0\0\3\0\4\0\a6\0\0\0'\2\1\0B\0\2\0029\0\2\0005\2\3\0B\0\2\1K\0\1\0\1\0\b\18virt_text_pos\beol\21show_stop_reason\2\29highlight_new_as_changed\1\14commented\1\21enabled_commands\2\fenabled\2\25only_manually_hidden\1 highlight_changed_variables\2\nsetup\26nvim-dap-virtual-text\frequire\0" },
     loaded = true,
     path = "/home/mahmoud/.local/share/nvim/site/pack/packer/start/nvim-dap-virtual-text",
     url = "https://github.com/theHamsta/nvim-dap-virtual-text"
@@ -275,36 +281,40 @@ _G.packer_plugins = {
 }
 
 time([[Defining packer_plugins]], false)
+-- Config for: roslyn.nvim
+time([[Config for roslyn.nvim]], true)
+try_loadstring("\27LJ\2\n\v\0\0\1\0\0\0\1K\0\1\0\0", "config", "roslyn.nvim")
+time([[Config for roslyn.nvim]], false)
+-- Config for: oil.nvim
+time([[Config for oil.nvim]], true)
+try_loadstring("\27LJ\2\n1\0\0\3\0\3\0\0066\0\0\0'\2\1\0B\0\2\0029\0\2\0B\0\1\1K\0\1\0\nsetup\boil\frequire\0", "config", "oil.nvim")
+time([[Config for oil.nvim]], false)
 -- Config for: mason.nvim
 time([[Config for mason.nvim]], true)
 try_loadstring("\27LJ\2\n“\1\0\0\4\0\6\0\t6\0\0\0'\2\1\0B\0\2\0029\0\2\0005\2\4\0005\3\3\0=\3\5\2B\0\2\1K\0\1\0\15registries\1\0\0\1\3\0\0$github:mason-org/mason-registry&github:Crashdummyy/mason-registry\nsetup\nmason\frequire\0", "config", "mason.nvim")
 time([[Config for mason.nvim]], false)
 -- Config for: nvim-dap-virtual-text
 time([[Config for nvim-dap-virtual-text]], true)
-try_loadstring("\27LJ\2\ná\1\0\0\3\0\4\0\a6\0\0\0'\2\1\0B\0\2\0029\0\2\0005\2\3\0B\0\2\1K\0\1\0\1\0\b highlight_changed_variables\2\18virt_text_pos\beol\29highlight_new_as_changed\1\14commented\1\21enabled_commands\2\21show_stop_reason\2\fenabled\2\25only_manually_hidden\1\nsetup\26nvim-dap-virtual-text\frequire\0", "config", "nvim-dap-virtual-text")
+try_loadstring("\27LJ\2\ná\1\0\0\3\0\4\0\a6\0\0\0'\2\1\0B\0\2\0029\0\2\0005\2\3\0B\0\2\1K\0\1\0\1\0\b\18virt_text_pos\beol\21show_stop_reason\2\29highlight_new_as_changed\1\14commented\1\21enabled_commands\2\fenabled\2\25only_manually_hidden\1 highlight_changed_variables\2\nsetup\26nvim-dap-virtual-text\frequire\0", "config", "nvim-dap-virtual-text")
 time([[Config for nvim-dap-virtual-text]], false)
--- Config for: oil.nvim
-time([[Config for oil.nvim]], true)
-try_loadstring("\27LJ\2\n1\0\0\3\0\3\0\0066\0\0\0'\2\1\0B\0\2\0029\0\2\0B\0\1\1K\0\1\0\nsetup\boil\frequire\0", "config", "oil.nvim")
-time([[Config for oil.nvim]], false)
+-- Config for: no-clown-fiesta.nvim
+time([[Config for no-clown-fiesta.nvim]], true)
+try_loadstring("\27LJ\2\nî\2\0\0\5\0\23\0\0316\0\0\0'\2\1\0B\0\2\0029\0\2\0005\2\3\0005\3\5\0005\4\4\0=\4\6\0035\4\a\0=\4\b\0034\4\0\0=\4\t\0034\4\0\0=\4\n\0035\4\v\0=\4\f\0035\4\r\0=\4\14\0035\4\15\0=\4\16\3=\3\17\2B\0\2\0016\0\18\0009\0\19\0+\1\2\0=\1\20\0006\0\18\0009\0\21\0'\2\22\0B\0\2\1K\0\1\0 colorscheme no-clown-fiesta\bcmd\18termguicolors\6o\bvim\vstyles\16match_paren\1\0\1\14underline\2\blsp\1\0\1\14underline\2\ttype\1\0\1\tbold\2\14variables\14functions\rkeywords\1\0\1\tbold\2\rcomments\1\0\0\1\0\1\vitalic\2\1\0\2\ntheme\tdark\16transparent\1\nsetup\20no-clown-fiesta\frequire\0", "config", "no-clown-fiesta.nvim")
+time([[Config for no-clown-fiesta.nvim]], false)
 -- Config for: nvim-surround
 time([[Config for nvim-surround]], true)
 try_loadstring("\27LJ\2\n?\0\0\3\0\3\0\a6\0\0\0'\2\1\0B\0\2\0029\0\2\0004\2\0\0B\0\2\1K\0\1\0\nsetup\18nvim-surround\frequire\0", "config", "nvim-surround")
 time([[Config for nvim-surround]], false)
--- Config for: roslyn.nvim
-time([[Config for roslyn.nvim]], true)
-try_loadstring("\27LJ\2\n\v\0\0\1\0\0\0\1K\0\1\0\0", "config", "roslyn.nvim")
-time([[Config for roslyn.nvim]], false)
 -- Load plugins in order defined by `after`
 time([[Sequenced loading]], true)
+vim.cmd [[ packadd nvim-treesitter ]]
+vim.cmd [[ packadd nvim-treesitter-textobjects ]]
 vim.cmd [[ packadd mason-lspconfig.nvim ]]
 
 -- Config for: mason-lspconfig.nvim
 try_loadstring("\27LJ\2\n¦\1\0\0\4\0\6\0\t6\0\0\0'\2\1\0B\0\2\0029\0\2\0005\2\4\0005\3\3\0=\3\5\2B\0\2\1K\0\1\0\21ensure_installed\1\0\1\27automatic_installation\2\1\b\0\0\vlua_ls\thtml\ncssls\nts_ls\ngopls\fpyright\vclangd\nsetup\20mason-lspconfig\frequire\0", "config", "mason-lspconfig.nvim")
 
 vim.cmd [[ packadd nvim-lspconfig ]]
-vim.cmd [[ packadd nvim-treesitter ]]
-vim.cmd [[ packadd nvim-treesitter-textobjects ]]
 time([[Sequenced loading]], false)
 vim.cmd [[augroup packer_load_aucmds]]
 vim.cmd [[au!]]

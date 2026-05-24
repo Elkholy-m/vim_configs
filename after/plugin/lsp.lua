@@ -12,36 +12,44 @@ end
 -- ==========================================
 -- 1. General LSP Keymaps (Universal for all LSPs)
 -- ==========================================
+-- Track which clients have already been set up
+local overloads_clients = {}
+
 vim.api.nvim_create_autocmd('LspAttach', {
   group = vim.api.nvim_create_augroup('UserLspConfig', { clear = true }),
   callback = function(args)
     local opts = { buffer = args.buf, remap = false }
     local client = vim.lsp.get_client_by_id(args.data.client_id)
 
-    ------------------------------------------------------------------
-    -- LSP OVERLOADS (SETUP ONCE PER CLIENT)
-    ------------------------------------------------------------------
     if client and client.server_capabilities.signatureHelpProvider then
       client.server_capabilities.semanticTokensProvider = nil
-      local overloads = require("lsp-overloads")
 
-      overloads.setup(client, {
-        ui = {
-          border = "rounded",
-          zindex = 100,
-          focusable = true,
-        },
-        keymaps = {
-          next_signature = "<C-n>",
-          previous_signature = "<C-m>",
-          close_signature = "<Esc>",
-        },
-        display_automatically = false,
-      })
+      -- Only set up overloads ONCE per client id
+      if not overloads_clients[client.id] then
+        overloads_clients[client.id] = true
+        local overloads = require("lsp-overloads")
+        overloads.setup(client, {
+          ui = {
+            border = "rounded",
+            zindex = 100,
+            focusable = true,
+          },
+          keymaps = {
+            next_signature = "<C-n>",
+            previous_signature = "<C-m>",
+            close_signature = "<Esc>",
+          },
+          display_automatically = false,
+        })
+      end
 
-      -- Trigger ONLY (no setup here)
+      -- Use the Lua API directly — avoids the vim.cmd timing issue entirely
       local trigger_overloads = function()
-        vim.cmd("LspOverloadsSignature")
+        local ok, err = pcall(vim.cmd, "LspOverloadsSignature")
+        if not ok then
+          -- Fallback to native signature help if command isn't ready
+          vim.lsp.buf.signature_help()
+        end
       end
 
       vim.keymap.set('i', '<C-s>', trigger_overloads, opts)
@@ -66,11 +74,11 @@ vim.api.nvim_create_autocmd('LspAttach', {
     -- INLAY HINTS
     ------------------------------------------------------------------
     if client.server_capabilities.inlayHintProvider then
-      vim.lsp.inlay_hint.enable(true, { bufnr = args.buf })
+      vim.lsp.inlay_hint.enable(false, { bufnr = args.buf })
     end
+
   end,
 })
-
 -- ==========================================
 -- 2. Roslyn (C#) Configuration
 -- ==========================================
@@ -113,11 +121,11 @@ cmp.setup({
         -- Navigate up the list with Ctrl + k
         ['<C-p>'] = cmp.mapping.select_prev_item({ behavior = cmp.SelectBehavior.Insert }),
 
-        ['<Tab>'] = cmp.mapping(function(fallback)
-            if cmp.visible() then cmp.select_next_item()
-            elseif luasnip.expand_or_jumpable() then luasnip.expand_or_jump()
-            else fallback() end
-        end, { 'i', 's' }),
+        -- ['<leader><Tab>'] = cmp.mapping(function(fallback)
+        --     if cmp.visible() then cmp.select_next_item()
+        --     elseif luasnip.expand_or_jumpable() then luasnip.expand_or_jump()
+        --     else fallback() end
+        -- end, { 'i' }),
     }),
     sources = cmp.config.sources({
         { name = 'nvim_lsp' },
