@@ -22,7 +22,7 @@ function ColorMyPencils(color)
     if color == "no-clown-fiesta" then
         -- 1. Run the theme configurations FIRST
         require("no-clown-fiesta").setup({
-            theme = "dim",          -- Options: "dark", "dim", "light"
+            theme = "dark",          -- Options: "dark", "dim", "light"
             transparent = false,     -- Set to true to use your terminal's background window color
             styles = {
                 -- Customize fonts for different scopes (:h nvim_set_hl)
@@ -75,4 +75,4 @@ function ColorMyPencils(color)
 
 end
 
-ColorMyPencils("no-clown-fiesta")
+ColorMyPencils("gruber-darker")
